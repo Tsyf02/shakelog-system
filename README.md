@@ -1,4 +1,4 @@
-# SEISMO: Seismic Monitoring & Operational System
+# SHAKELOG: Seismic Monitoring & Operational System
 > **Technical Repository Name:** `shakelog-system`
 
 Welcome to the official repository of **SEISMO** (shakelog-system), is a web-based seismic disaster information and logging system designed to document historical earthquake data, visualize disaster statistics, and provide public mitigation guidelines.
