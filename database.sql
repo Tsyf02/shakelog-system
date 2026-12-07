@@ -7,7 +7,8 @@ CREATE TABLE earthquakes(id INT AUTO_INCREMENT PRIMARY KEY, event_time DATETIME,
  mag DOUBLE, depth_km DOUBLE, place VARCHAR(255), source VARCHAR(20) DEFAULT 'BMKG',
  UNIQUE KEY uq(event_time,lat,lon), KEY(mag), KEY(event_time));
 CREATE TABLE news(id INT AUTO_INCREMENT PRIMARY KEY, title_id VARCHAR(200), title_en VARCHAR(200),
- body_id TEXT, body_en TEXT, url VARCHAR(255), published_at DATE);
+ body_id TEXT, body_en TEXT, url VARCHAR(255), published_at DATE,
+ UNIQUE KEY uq_news_title(title_id));
 CREATE TABLE posts(id INT AUTO_INCREMENT PRIMARY KEY, region_id VARCHAR(20), author VARCHAR(60),
  title VARCHAR(120), body TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
 INSERT INTO regions VALUES
@@ -29,7 +30,8 @@ INSERT INTO regions VALUES
 ('papua','Maluku dan Papua',-4,134,4.6,126,-9,141,2,
 'Tumbukan Lempeng Pasifik dan Australia, sehingga sangat aktif.','Collision of Pacific and Australian plates, making it highly active.',
 'Pegunungan batuan keras berselang dengan delta dan rawa aluvial tebal di pesisir.','Hard-rock mountains alternate with thick alluvial deltas and swamps on the coast.','Sesar Sorong, Sesar Yapen, Sesar Naik Mamberamo, Palung Seram');
-INSERT INTO news(title_id,title_en,body_id,body_en,url,published_at) VALUES
+INSERT IGNORE INTO news(title_id,title_en,body_id,body_en,url,published_at) VALUES
+('Gempa terkini BMKG: M 5,3 di Raja Ampat','Latest BMKG earthquake: M 5.3 in Raja Ampat','Gempa magnitudo 5,3 terjadi pada 23 November 2026 pukul 18.24 WIB di 241 km timur laut Raja Ampat, Papua Barat Daya, dengan kedalaman 10 km dan tidak berpotensi tsunami.','A magnitude 5.3 earthquake occurred on 23 November 2026 at 18:24 WIB, 241 km northeast of Raja Ampat, Southwest Papua, at a depth of 10 km, with no tsunami potential.','https://www.bmkg.go.id/gempabumi/gempabumi-terkini','2026-11-23'),
 ('Cara membaca laporan gempa BMKG','How to read a BMKG earthquake report','Magnitudo menunjukkan energi gempa, kedalaman menunjukkan jarak sumber dari permukaan, dan skala MMI menggambarkan dampak guncangan.','Magnitude shows released energy, depth shows how far the source lies below the surface, and the MMI scale describes shaking impact.','https://www.bmkg.go.id/gempabumi',CURDATE()),
 ('Drop, Cover, Hold On saat gempa','Drop, Cover, Hold On during a quake','Merunduk, lindungi kepala, dan berlindung di bawah meja kuat. Jauhi kaca dan benda yang mudah jatuh.','Drop down, cover your head, and shelter under a sturdy table. Stay away from glass and objects that can fall.','https://www.usgs.gov/programs/earthquake-hazards',CURDATE()),
 ('Memantau gempa dunia di EMSC','Following global quakes on EMSC','EMSC menerbitkan laporan awal gempa dunia dalam hitungan menit.','EMSC publishes first reports of global earthquakes within minutes.','https://www.emsc.eu/',CURDATE());
